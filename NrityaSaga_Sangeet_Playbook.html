@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The NrityaSaga Sangeet Playbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C97A;
+    --gold-pale: #F5E8C4;
+    --cream: #FAF6EE;
+    --dark: #1A1208;
+    --brown: #3D2B1A;
+    --muted: #7A6A56;
+    --border: rgba(201,168,76,0.25);
+    --section-gap: 80px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+    line-height: 1.7;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 18px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(250,246,238,0.88);
+    backdrop-filter: blur(12px);
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--dark);
+    letter-spacing: 0.04em;
+  }
+
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 120px 40px 80px;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 80% 50%, rgba(201,168,76,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 80% at 10% 80%, rgba(201,168,76,0.07) 0%, transparent 60%);
+  }
+
+  .hero-ornament {
+    position: absolute;
+    top: 50%;
+    right: 5%;
+    transform: translateY(-50%);
+    width: 420px;
+    height: 420px;
+    opacity: 0.07;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 0.5px solid var(--gold);
+    padding: 6px 16px;
+    border-radius: 2px;
+    margin-bottom: 28px;
+    font-weight: 400;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 7vw, 88px);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--dark);
+    margin-bottom: 24px;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .hero-sub {
+    font-size: 17px;
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 520px;
+    margin-bottom: 40px;
+    line-height: 1.8;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--dark);
+    color: var(--gold-light);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 16px 32px;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.2s;
+    animation: fadeUp 0.8s 0.3s ease both;
+    font-weight: 400;
+  }
+
+  .hero-cta:hover { background: var(--brown); transform: translateY(-2px); }
+
+  .hero-stats {
+    display: flex;
+    gap: 48px;
+    margin-top: 64px;
+    padding-top: 40px;
+    border-top: 0.5px solid var(--border);
+    animation: fadeUp 0.8s 0.4s ease both;
+  }
+
+  .hero-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 400;
+    color: var(--dark);
+    line-height: 1;
+  }
+
+  .hero-stat-num span { color: var(--gold); }
+  .hero-stat-label { font-size: 12px; color: var(--muted); margin-top: 4px; letter-spacing: 0.04em; }
+
+  /* ── DIVIDER ── */
+  .ornament-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 20px 0;
+  }
+
+  .ornament-divider::before,
+  .ornament-divider::after {
+    content: '';
+    flex: 1;
+    height: 0.5px;
+    background: var(--border);
+  }
+
+  .ornament-diamond {
+    width: 6px;
+    height: 6px;
+    background: var(--gold);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  /* ── SECTIONS ── */
+  .container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+
+  section {
+    padding: var(--section-gap) 0;
+    position: relative;
+  }
+
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 400;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 300;
+    line-height: 1.15;
+    color: var(--dark);
+    margin-bottom: 16px;
+  }
+
+  .section-title em { font-style: italic; color: var(--gold); }
+
+  .section-intro {
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--muted);
+    max-width: 580px;
+    line-height: 1.8;
+    margin-bottom: 48px;
+  }
+
+  /* ── WHAT IS SANGEET ── */
+  .what-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px;
+    background: var(--border);
+    border: 0.5px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 40px;
+  }
+
+  .what-cell {
+    background: var(--cream);
+    padding: 36px 32px;
+    transition: background 0.2s;
+  }
+
+  .what-cell:hover { background: var(--gold-pale); }
+
+  .what-cell-icon {
+    font-size: 28px;
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .what-cell h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--dark);
+    margin-bottom: 10px;
+  }
+
+  .what-cell p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.75;
+  }
+
+  /* ── TIMELINE / PROCESS ── */
+  .timeline {
+    position: relative;
+    padding-left: 40px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 8px;
+    bottom: 8px;
+    width: 0.5px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 48px;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: opacity 0.5s, transform 0.5s;
+  }
+
+  .timeline-item.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -36px;
+    top: 4px;
+    width: 12px;
+    height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    border: 2px solid var(--cream);
+    box-shadow: 0 0 0 3px var(--border);
+  }
+
+  .timeline-week {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+    font-weight: 400;
+  }
+
+  .timeline-item h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--dark);
+    margin-bottom: 8px;
+  }
+
+  .timeline-item p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.75;
+    max-width: 600px;
+  }
+
+  .timeline-tasks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .task-pill {
+    font-size: 12px;
+    color: var(--brown);
+    background: var(--gold-pale);
+    border: 0.5px solid rgba(201,168,76,0.3);
+    padding: 4px 12px;
+    border-radius: 2px;
+    font-weight: 400;
+  }
+
+  /* ── ACT BUILDER ── */
+  .acts-section { background: var(--dark); color: var(--cream); padding: var(--section-gap) 0; }
+
+  .acts-section .section-label { color: var(--gold); }
+  .acts-section .section-title { color: var(--cream); }
+  .acts-section .section-intro { color: rgba(250,246,238,0.6); }
+
+  .acts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(201,168,76,0.15);
+    border: 0.5px solid rgba(201,168,76,0.15);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .act-card {
+    background: var(--dark);
+    padding: 36px 28px;
+    transition: background 0.2s;
+    cursor: pointer;
+  }
+
+  .act-card:hover { background: #241A0D; }
+
+  .act-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 64px;
+    font-weight: 300;
+    color: rgba(201,168,76,0.2);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .act-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--gold-light);
+    margin-bottom: 10px;
+  }
+
+  .act-card p {
+    font-size: 13px;
+    color: rgba(250,246,238,0.5);
+    line-height: 1.7;
+  }
+
+  .act-tag {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 0.5px solid var(--gold);
+    padding: 3px 8px;
+    border-radius: 1px;
+    margin-top: 14px;
+    opacity: 0.7;
+  }
+
+  /* ── SONGS GUIDE ── */
+  .song-categories {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+  }
+
+  .song-cat {
+    border: 0.5px solid var(--border);
+    border-radius: 4px;
+    padding: 28px 24px;
+    transition: border-color 0.2s;
+  }
+
+  .song-cat:hover { border-color: var(--gold); }
+
+  .song-cat-label {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+    font-weight: 400;
+  }
+
+  .song-cat h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--dark);
+    margin-bottom: 12px;
+  }
+
+  .song-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .song-list li {
+    font-size: 13px;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .song-list li::before {
+    content: '';
+    width: 3px;
+    height: 3px;
+    background: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── DO'S AND DON'TS ── */
+  .dos-donts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 40px;
+  }
+
+  .dos-col, .donts-col {
+    border-radius: 4px;
+    padding: 32px 28px;
+  }
+
+  .dos-col { background: rgba(201,168,76,0.06); border: 0.5px solid rgba(201,168,76,0.2); }
+  .donts-col { background: rgba(61,43,26,0.04); border: 0.5px solid rgba(61,43,26,0.1); }
+
+  .dos-col h3, .donts-col h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+
+  .dos-col h3 { color: var(--gold); }
+  .donts-col h3 { color: var(--muted); }
+
+  .dos-list, .donts-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+
+  .dos-list li, .donts-list li {
+    font-size: 14px;
+    line-height: 1.65;
+    padding-left: 20px;
+    position: relative;
+    color: var(--brown);
+  }
+
+  .dos-list li::before { content: '✓'; position: absolute; left: 0; color: var(--gold); font-size: 12px; top: 2px; }
+  .donts-list li::before { content: '×'; position: absolute; left: 0; color: var(--muted); font-size: 14px; top: 0; }
+
+  /* ── CHECKLIST ── */
+  .checklist-section { background: #F5EDD8; }
+
+  .checklist-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .checklist-group {
+    background: white;
+    border-radius: 4px;
+    padding: 28px 24px;
+    border: 0.5px solid var(--border);
+  }
+
+  .checklist-group h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--dark);
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+    cursor: pointer;
+  }
+
+  .check-box {
+    width: 16px;
+    height: 16px;
+    border: 1px solid var(--gold);
+    border-radius: 2px;
+    flex-shrink: 0;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+  }
+
+  .check-item.checked .check-box { background: var(--gold); }
+  .check-item.checked .check-box::after { content: '✓'; font-size: 10px; color: white; }
+  .check-item.checked .check-label { text-decoration: line-through; color: var(--muted); }
+
+  .check-label { font-size: 13px; color: var(--brown); line-height: 1.5; }
+
+  /* ── QUOTE ── */
+  .quote-section {
+    background: var(--dark);
+    padding: var(--section-gap) 0;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .quote-section::before {
+    content: '"';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 400px;
+    color: rgba(201,168,76,0.05);
+    position: absolute;
+    top: -80px;
+    left: 50%;
+    transform: translateX(-50%);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .quote-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(26px, 3.5vw, 42px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream);
+    max-width: 780px;
+    margin: 0 auto 24px;
+    line-height: 1.4;
+    position: relative;
+  }
+
+  .quote-attr {
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 400;
+  }
+
+  /* ── CTA / FOOTER ── */
+  .cta-section {
+    padding: var(--section-gap) 0;
+    text-align: center;
+    position: relative;
+  }
+
+  .cta-inner {
+    background: var(--dark);
+    border-radius: 8px;
+    padding: 72px 40px;
+    position: relative;
+    overflow: hidden;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  .cta-inner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 80% at 50% 100%, rgba(201,168,76,0.15), transparent);
+    pointer-events: none;
+  }
+
+  .cta-inner h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 300;
+    color: var(--cream);
+    margin-bottom: 16px;
+    position: relative;
+  }
+
+  .cta-inner h2 em { font-style: italic; color: var(--gold); }
+
+  .cta-inner p {
+    font-size: 15px;
+    color: rgba(250,246,238,0.55);
+    max-width: 500px;
+    margin: 0 auto 36px;
+    font-weight: 300;
+    position: relative;
+  }
+
+  .cta-buttons {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--dark);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 16px 36px;
+    border-radius: 2px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.2s, transform 0.15s;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--cream);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 15px 36px;
+    border-radius: 2px;
+    text-decoration: none;
+    font-weight: 400;
+    transition: border-color 0.2s, color 0.2s, transform 0.15s;
+    border: 0.5px solid rgba(250,246,238,0.3);
+    cursor: pointer;
+  }
+
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+  footer {
+    padding: 36px 40px;
+    border-top: 0.5px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--dark);
+  }
+
+  .footer-logo span { color: var(--gold); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── PROGRESS BAR ── */
+  .progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    z-index: 200;
+    transition: width 0.1s;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-links { display: none; }
+    .hero { padding: 100px 20px 60px; }
+    .container { padding: 0 20px; }
+    .what-grid { grid-template-columns: 1fr; }
+    .acts-grid { grid-template-columns: 1fr; }
+    .song-categories { grid-template-columns: 1fr; }
+    .dos-donts { grid-template-columns: 1fr; }
+    .checklist-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 28px; flex-wrap: wrap; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- PROGRESS BAR -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Nritya<span>Saga</span></div>
+  <ul class="nav-links">
+    <li><a href="#what-is">What is a sangeet</a></li>
+    <li><a href="#timeline">Timeline</a></li>
+    <li><a href="#acts">Acts</a></li>
+    <li><a href="#songs">Songs</a></li>
+    <li><a href="#checklist">Checklist</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+
+  <!-- Ornamental SVG -->
+  <svg class="hero-ornament" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="200" cy="200" r="180" stroke="#C9A84C" stroke-width="0.5"/>
+    <circle cx="200" cy="200" r="140" stroke="#C9A84C" stroke-width="0.5"/>
+    <circle cx="200" cy="200" r="100" stroke="#C9A84C" stroke-width="0.5"/>
+    <path d="M200 20 L210 190 L200 200 L190 190 Z" fill="#C9A84C"/>
+    <path d="M200 380 L210 210 L200 200 L190 210 Z" fill="#C9A84C"/>
+    <path d="M20 200 L190 210 L200 200 L190 190 Z" fill="#C9A84C"/>
+    <path d="M380 200 L210 210 L200 200 L210 190 Z" fill="#C9A84C"/>
+    <circle cx="200" cy="200" r="12" fill="none" stroke="#C9A84C" stroke-width="1"/>
+    <rect x="191" y="191" width="18" height="18" transform="rotate(45 200 200)" fill="none" stroke="#C9A84C" stroke-width="0.5"/>
+    <circle cx="200" cy="60" r="4" fill="#C9A84C"/>
+    <circle cx="200" cy="340" r="4" fill="#C9A84C"/>
+    <circle cx="60" cy="200" r="4" fill="#C9A84C"/>
+    <circle cx="340" cy="200" r="4" fill="#C9A84C"/>
+    <path d="M145 55 Q200 20 255 55 Q290 90 290 145 Q290 200 255 235 Q200 270 145 235 Q110 200 110 145 Q110 90 145 55Z" stroke="#C9A84C" stroke-width="0.3" fill="none"/>
+  </svg>
+
+  <div class="hero-content">
+    <span class="hero-tag">The complete guide</span>
+    <h1>The <em>Sangeet</em><br>Playbook</h1>
+    <p class="hero-sub">Everything you need to plan, prepare, and perform a sangeet that feels like a show — not a rehearsal that happened on stage.</p>
+    <a href="#what-is" class="hero-cta">
+      Start reading
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2L12 7L7 12M2 7H12" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <div class="hero-stats">
+      <div>
+        <div class="hero-stat-num">6<span>+</span></div>
+        <div class="hero-stat-label">Weeks to prepare</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">3</div>
+        <div class="hero-stat-label">Act structure</div>
+      </div>
+      <div>
+        <div class="hero-stat-num">100<span>%</span></div>
+        <div class="hero-stat-label">Designed for non-dancers</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT IS A SANGEET -->
+<section id="what-is">
+  <div class="container">
+    <span class="section-label reveal">Chapter 01</span>
+    <h2 class="section-title reveal">What makes a sangeet <em>unforgettable</em></h2>
+    <p class="section-intro reveal">A sangeet is not a dance recital. It's a love story told through movement, music, and memory — designed to make the entire room feel something.</p>
+
+    <div class="ornament-divider reveal"><div class="ornament-diamond"></div></div>
+
+    <div class="what-grid reveal">
+      <div class="what-cell">
+        <span class="what-cell-icon">🎭</span>
+        <h3>It's a show, not a series of dances</h3>
+        <p>The greatest sangeets have a narrative arc. They open with energy, build to emotion, and close with joy. Random acts performed back-to-back feel like a school function. A curated show feels like theatre.</p>
+      </div>
+      <div class="what-cell">
+        <span class="what-cell-icon">👨‍👩‍👧‍👦</span>
+        <h3>It's for non-dancers, designed well</h3>
+        <p>95% of families performing at sangeets have never trained. The best choreography acknowledges this and turns it into a feature — not a limitation. Accessible moves executed with confidence beat technically complex moves done nervously.</p>
+      </div>
+      <div class="what-cell">
+        <span class="what-cell-icon">🎵</span>
+        <h3>Music does 60% of the work</h3>
+        <p>The right music cut — with the right transitions, the right builds, the right emotional peaks — will carry an average performance to greatness. A lazy music edit will kill a technically perfect routine. Never underestimate the music.</p>
+      </div>
+      <div class="what-cell">
+        <span class="what-cell-icon">✨</span>
+        <h3>One surprise moment > everything</h3>
+        <p>Every unforgettable sangeet has one moment that nobody saw coming. A groom's surprise entry. A childhood video playing mid-performance. A grandparent joining the stage. Build this moment deliberately — it becomes the story everyone tells.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline" style="background: #F0E8D4;">
+  <div class="container">
+    <span class="section-label reveal">Chapter 02</span>
+    <h2 class="section-title reveal">Your 6-week <em>preparation</em> timeline</h2>
+    <p class="section-intro reveal">The single biggest mistake families make: starting too late. Six weeks feels like a long time. It isn't. Here's exactly what to do each week.</p>
+
+    <div class="timeline reveal">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-week">Week 1 — Foundation</div>
+        <h3>Lock the acts and the teams</h3>
+        <p>Before a single song is chosen, decide who is performing what. This is the hardest conversation in sangeet planning. Do it now, not Week 4. Assign an "act captain" for each group — one person who owns communication and rehearsals for that group.</p>
+        <div class="timeline-tasks">
+          <span class="task-pill">Finalize performer groups</span>
+          <span class="task-pill">Assign act captains</span>
+          <span class="task-pill">Set WhatsApp groups</span>
+          <span class="task-pill">Confirm venue layout</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-week">Week 2 — Music</div>
+        <h3>Choose and cut the music</h3>
+        <p>Song selection is a family debate that can last forever. Timebox it to 3 days maximum. Select songs that tell a story — not just songs everyone likes. Then have your music cut professionally: clean transitions, proper lengths (90–120 seconds per act), correct pacing.</p>
+        <div class="timeline-tasks">
+          <span class="task-pill">Finalize all songs</span>
+          <span class="task-pill">Music cut done</span>
+          <span class="task-pill">Sequence locked</span>
+          <span class="task-pill">Share with all performers</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-week">Week 3 — Choreography</div>
+        <h3>Learn the steps — in segments</h3>
+        <p>Break the choreography into 8–10 segments. Teach one or two segments per session. Never try to learn the entire routine in one go — it creates anxiety and poor muscle memory. Each session should end with everyone confident in what they learned, not overwhelmed.</p>
+        <div class="timeline-tasks">
+          <span class="task-pill">Session 1 & 2 done</span>
+          <span class="task-pill">Practice videos shared</span>
+          <span class="task-pill">Home practice schedule set</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-week">Week 4 — Refinement</div>
+        <h3>Polish, not learn</h3>
+        <p>By Week 4, everyone should know the steps. This week is about polish: expressions, energy, transitions between formations. Film a full run-through at home and watch it back. You will notice things you never felt while performing. This review is worth 3 extra rehearsal sessions.</p>
+        <div class="timeline-tasks">
+          <span class="task-pill">Full run-through filmed</span>
+          <span class="task-pill">Formation transitions fixed</span>
+          <span class="task-pill">Expressions coached</span>
+          <span class="task-pill">Costume decided</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-week">Week 5 — Integration</div>
+        <h3>Stitch the whole show together</h3>
+        <p>Run all acts back-to-back for the first time. See how the full evening flows. Fix the transitions between acts — the 60 seconds between one group leaving the stage and the next entering is where most sangeet shows fall apart. Plan every handoff.</p>
+        <div class="timeline-tasks">
+          <span class="task-pill">Full show run-through</span>
+          <span class="task-pill">Stage transitions planned</span>
+          <span class="task-pill">Sound check done</span>
+          <span class="task-pill">Emcee script (if any) drafted</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-week">Week 6 — Confidence</div>
+        <h3>No new changes. Only confidence.</h3>
+        <p>This is the rule most families break and regret. Week 6 is not for learning new steps or changing songs. It is purely for building confidence and joy. Run the show twice — once for yourselves, once for a small "test audience" of friends who will give honest feedback.</p>
+        <div class="timeline-tasks">
+          <span class="task-pill">Two full dress runs</span>
+          <span class="task-pill">Logistics confirmed with venue</span>
+          <span class="task-pill">Zero new changes rule enforced</span>
+          <span class="task-pill">Everyone rests well before the day</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTS -->
+<section id="acts" class="acts-section">
+  <div class="container">
+    <span class="section-label reveal">Chapter 03</span>
+    <h2 class="section-title reveal">The 3-act <em>structure</em></h2>
+    <p class="section-intro reveal">Every great sangeet follows a dramatic arc. Think of it as a concert, not a party playlist. Here's the structure that works every time.</p>
+
+    <div class="acts-grid reveal">
+      <div class="act-card">
+        <div class="act-num">01</div>
+        <h3>The Opening — Set the Tone</h3>
+        <p>High-energy. Everyone on stage. Establishes the joy and sets the audience's expectations. This is not the time for emotion — it's the time for fun. A crowd favourite song, accessible moves, big smiles. Your job in Act 1: make the audience lean forward.</p>
+        <span class="act-tag">Energy: High</span>
+      </div>
+      <div class="act-card">
+        <div class="act-num">02</div>
+        <h3>The Heart — Build Emotion</h3>
+        <p>The middle acts tell the love story. A solo or duet. A tribute from parents. A narrated performance with voiceover. This is where the audience goes from entertained to moved. Alternate between light-hearted and emotional. Never put two emotional acts back-to-back.</p>
+        <span class="act-tag">Energy: Mixed</span>
+      </div>
+      <div class="act-card">
+        <div class="act-num">03</div>
+        <h3>The Finale — Bring Everyone Up</h3>
+        <p>The final act should feel like a celebration, not an ending. This is where the couple dances together, where family joins the stage, where the room becomes the performance. Plan for this organically — have a 2-minute "audience join" segment built in. The night should end with nobody in their seats.</p>
+        <span class="act-tag">Energy: Peak</span>
+      </div>
+    </div>
+
+    <div style="margin-top:40px; padding:32px; border:0.5px solid rgba(201,168,76,0.2); border-radius:4px;" class="reveal">
+      <h3 style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:500;color:var(--gold-light);margin-bottom:12px;">The surprise moment rule</h3>
+      <p style="font-size:14px;color:rgba(250,246,238,0.55);line-height:1.75;max-width:680px;">Every sangeet needs one moment nobody saw coming. The best ones we've produced had a groom walking in mid-performance in a different costume, a childhood video playing behind the bride while her parents danced, and a grandmother of 78 joining her grandchildren for the last 30 seconds of the finale. These moments cost nothing to plan and create the memories that last a lifetime. Build yours into Act 2.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SONGS -->
+<section id="songs">
+  <div class="container">
+    <span class="section-label reveal">Chapter 04</span>
+    <h2 class="section-title reveal">Song selection — <em>done right</em></h2>
+    <p class="section-intro reveal">There are only two rules for picking sangeet songs: they must serve the story, and the music cut must be professional. Everything else is taste.</p>
+
+    <div class="song-categories reveal">
+      <div class="song-cat">
+        <div class="song-cat-label">Opening acts</div>
+        <h3>High-energy openers</h3>
+        <ul class="song-list">
+          <li>Nagada Sang Dhol — Ram-Leela</li>
+          <li>Khalibali — Padmaavat</li>
+          <li>Ghagra — Yeh Jawaani Hai Deewani</li>
+          <li>Dholida — Gangubai Kathiawadi</li>
+          <li>Naatu Naatu — RRR</li>
+          <li>Zingaat — Dhadak</li>
+        </ul>
+      </div>
+      <div class="song-cat">
+        <div class="song-cat-label">Heart acts</div>
+        <h3>Emotional centrepieces</h3>
+        <ul class="song-list">
+          <li>Tujh Mein Rab Dikhta Hai — Rab Ne Bana Di Jodi</li>
+          <li>Teri Meri Kahani — Gabbar is Back</li>
+          <li>Kesariya — Brahmastra</li>
+          <li>Raataan Lambiyan — Shershaah</li>
+          <li>Tum Hi Ho — Aashiqui 2</li>
+          <li>Soulmate — Anuv Jain</li>
+        </ul>
+      </div>
+      <div class="song-cat">
+        <div class="song-cat-label">Parent acts</div>
+        <h3>For the mamas and papas</h3>
+        <ul class="song-list">
+          <li>Woh Kisna Hai — Kisna (timeless)</li>
+          <li>Mere Rang Mein Rangne Wali — Maine Pyar Kiya</li>
+          <li>Kuch Kuch Hota Hai theme</li>
+          <li>Ek Do Teen — Tezaab (pure fun)</li>
+          <li>Any 90s number your parents love</li>
+        </ul>
+      </div>
+      <div class="song-cat">
+        <div class="song-cat-label">Grand finale</div>
+        <h3>Bring-the-house-down closers</h3>
+        <ul class="song-list">
+          <li>Balam Pichkari — YJHD</li>
+          <li>Gallan Goodiyaan — DDLJ 2</li>
+          <li>Yeh Jawani Hai Deewani title track</li>
+          <li>London Thumakda — Queen</li>
+          <li>Dilli Wali Girlfriend — Yeh Jawaani</li>
+          <li>Sadda Haq — Rockstar</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ornament-divider reveal"><div class="ornament-diamond"></div></div>
+
+    <div class="dos-donts reveal">
+      <div class="dos-col">
+        <h3>Do this</h3>
+        <ul class="dos-list">
+          <li>Get your music cut professionally — a proper 90-second edit with clean transitions</li>
+          <li>Mix eras — one 90s song gives parents permission to dance</li>
+          <li>Have a backup music file on a USB, phone AND laptop</li>
+          <li>Brief the DJ/sound team with timestamps for each act</li>
+          <li>Keep each act to 90–120 seconds. Less is more.</li>
+          <li>Include one song that means something personal — even if nobody's heard it</li>
+        </ul>
+      </div>
+      <div class="donts-col">
+        <h3>Don't do this</h3>
+        <ul class="donts-list">
+          <li>Don't use the full 5-minute version of any song. Ever.</li>
+          <li>Don't pick songs because they're trendy — pick them because they're yours</li>
+          <li>Don't have more than 2 "slow" songs in a row</li>
+          <li>Don't change the music in Week 5 or 6. It will unravel everyone.</li>
+          <li>Don't ignore the volume levels — too quiet kills the energy instantly</li>
+          <li>Don't forget to test the sound system at the venue before the event</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<div class="quote-section">
+  <div class="container">
+    <p class="quote-text">"We don't just choreograph dances. We design the moments your family will describe at the next wedding — and the one after that."</p>
+    <span class="quote-attr">— Pranjal Doki, NrityaSaga</span>
+  </div>
+</div>
+
+<!-- CHECKLIST -->
+<section id="checklist" class="checklist-section">
+  <div class="container">
+    <span class="section-label reveal">Chapter 05</span>
+    <h2 class="section-title reveal">The complete <em>day-of checklist</em></h2>
+    <p class="section-intro reveal">Tick every box before your sangeet begins. This list has saved dozens of performances from last-minute chaos.</p>
+
+    <div class="checklist-grid reveal">
+      <div class="checklist-group">
+        <h3>Sound & Music</h3>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <span class="check-label">Music files on USB + phone backup</span>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <span class="check-label">Sound check done at venue</span>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <span class="check-label">DJ briefed with act sequence & timestamps</span>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <span class="check-label">Volume levels tested for venue size</span>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <span class="check-label">Microphone tested (if using voiceover)</span>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <span class="check-label">Emergency contact for sound person locked</span>
+        </div>
+      </div>
+
+      <div class="checklist-group">
+        <h3>Stage & Logistics</h3>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <span class="check-label">Stage dimensions confirmed and rehearsed</span>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <span class="check-label">Entry and exit points marked for each group</span>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <span class="check-label">Stage transitions rehearsed (Act 1→2→3)</span>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <span class="check-label">Performance order sheet printed and distributed</span>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <span class="check-label">Lighting discussed with venue team</span>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <span class="check-label">Video recording position confirmed</span>
+        </div>
+      </div>
+
+      <div class="checklist-group">
+        <h3>Performers</h3>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <span class="check-label">All costumes confirmed and fitted</span>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <span class="check-label">Warm-up done 30 minutes before show</span>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <span class="check-label">Every performer knows their position at start</span>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <span class="check-label">Act captains have confirmed their groups are ready</span>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <span class="check-label">Surprise moment rehearsed one final time</span>
+        </div>
+        <div class="check-item" onclick="toggleCheck(this)">
+          <div class="check-box"></div>
+          <span class="check-label">Everyone has eaten and rested before performing</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-inner reveal">
+      <h2>Ready to make your sangeet <em>unforgettable</em>?</h2>
+      <p>NrityaSaga handles everything — from the first conversation about acts to the last step on stage. You focus on the wedding. We handle the performance.</p>
+      <div class="cta-buttons">
+        <a href="mailto:nrityasaga@gmail.com" class="btn-primary">Book a consultation</a>
+        <a href="https://www.instagram.com/oyyedoki" target="_blank" class="btn-outline">See our work →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Nritya<span>Saga</span></div>
+  <div>nrityasaga@gmail.com &nbsp;·&nbsp; +91 76666 73052 &nbsp;·&nbsp; @Oyyedoki</div>
+  <div>© 2025 NrityaSaga</div>
+</footer>
+
+<script>
+  // Progress bar
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    const total = document.body.scrollHeight - window.innerHeight;
+    document.getElementById('progressBar').style.width = (scrolled / total * 100) + '%';
+  });
+
+  // Intersection observer for reveals
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.reveal, .timeline-item').forEach(el => observer.observe(el));
+
+  // Checklist toggle
+  function toggleCheck(el) {
+    el.classList.toggle('checked');
+  }
+</script>
+</body>
+</html>
